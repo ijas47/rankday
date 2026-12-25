@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { Nav } from "@/components/nav";
@@ -11,25 +11,37 @@ import { MetaPixel } from "@/components/meta-pixel";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/site";
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+// Self-hosted. next/font/google crashes when Google returns extensionless /l/font URLs.
+const display = localFont({
+  src: [
+    { path: "./fonts/space-grotesk-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/space-grotesk-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-display",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const sans = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const sans = localFont({
+  src: [
+    { path: "./fonts/inter-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter-600.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-sans",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/jetbrains-mono-500.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-mono",
+  fallback: ["ui-monospace", "monospace"],
+  adjustFontFallback: false,
 });
 
 const title = "SEO and AI search for industrial manufacturers | rankday";
