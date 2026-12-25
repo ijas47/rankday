@@ -12,15 +12,6 @@ export const SITE = {
 export const BOOK_URL = `${SITE.whatsapp}?text=${encodeURIComponent(SITE.bookingText)}`;
 export const AUDIT_HREF = "/book";
 
-/**
- * FOUNDER_PROOF: paste the recorded Loom or YouTube URL here.
- * Empty string keeps the poster state on the homepage.
- */
-export const FOUNDER_WALKTHROUGH_URL = "";
-
-export const FOUNDER_WALKTHROUGH_TITLE =
-  "Watch: How industrial buyers shortlist suppliers in 2026 (3 min)";
-
 export type NavLink = { href: string; label: string; note?: string };
 
 export const coreWork: NavLink[] = [

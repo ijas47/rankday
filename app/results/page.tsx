@@ -4,8 +4,8 @@ import { pageMeta } from "@/lib/seo";
 
 
 export const metadata: Metadata = pageMeta({
-  title: "Proof: audit examples and the founder walkthrough",
-  description: "rankday publishes real client metrics only after an engagement is complete and approved. Until then, this page holds labeled audit examples and the founder walkthrough slot.",
+  title: "Proof: labeled audit examples",
+  description: "rankday publishes real client metrics only after an engagement is complete and approved. Until then, this page holds labeled audit examples.",
   path: "/results",
 });
 
@@ -45,11 +45,11 @@ export default function ResultsPage() {
               <p>{example.body}</p>
             </article>
           ))}
-          {/* FOUNDER_PROOF: replace this card with named client metrics after the first approved industrial engagement. */}
+          {/* Replace this card with named client metrics after the first approved industrial engagement. */}
           <article className="pain-card">
             <span className="num">04</span>
-            <h2 className="h3" style={{ marginTop: 8 }}>Founder proof slot</h2>
-            <p>The 3-minute walkthrough of how buyers shortlist suppliers will live on the homepage once the recording URL is added in lib/site.ts. Client names, logos, and numbers stay off this page until they are approved.</p>
+            <h2 className="h3" style={{ marginTop: 8 }}>Named results</h2>
+            <p>Client names, logos, and quote counts are added here after an engagement is approved. The homepage diagram shows the buying path with a sample query.</p>
           </article>
           <div className="ind-actions">
             <Link className="btn btn-primary" href="/book">Book a 20-min audit</Link>

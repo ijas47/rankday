@@ -4,7 +4,7 @@ import { pageMeta, faqPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { BuyerPreview } from "@/components/buyer-preview";
 import { DomainLauncher } from "@/components/domain-launcher";
-import { FounderProof } from "@/components/founder-proof";
+import { BuyerPath } from "@/components/buyer-path";
 import { LeadBar } from "@/components/lead-bar";
 import { freeTools, homeFaqs, plans } from "@/lib/site";
 
@@ -71,7 +71,7 @@ export default function HomePage() {
 
       <section className="section band-dark">
         <div className="container proof-grid">
-          <FounderProof />
+          <BuyerPath />
           <div className="stat-grid">
             <article className="stat-card">
               <strong>90 days</strong>
