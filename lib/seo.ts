@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.rank-day.com";
-const OG_IMAGE = "/og-image.png";
+const OG_IMAGE = "/og-image.png?v=3";
 
 type PageMetaInput = {
   title: string;

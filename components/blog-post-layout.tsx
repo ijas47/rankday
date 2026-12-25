@@ -12,7 +12,7 @@ export type BlogPostMeta = {
 };
 
 const SITE_URL = "https://www.rank-day.com";
-const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE = `${SITE_URL}/og-image.png?v=3`;
 
 export function BlogArticleSchema({ meta }: { meta: BlogPostMeta }) {
   const postUrl = `${SITE_URL}/blog/${meta.slug}`;
