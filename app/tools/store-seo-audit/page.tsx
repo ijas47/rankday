@@ -5,9 +5,9 @@ import { FaqSection } from "@/components/faq-section";
 import { StoreSeoAuditClient } from "./store-seo-audit-client";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free Ecommerce SEO Audit. Technical, Schema, AI Search.",
+  title: "Catalog and SKU SEO Audit",
   description:
-    "Run a free ecommerce SEO audit across technical SEO, product schema, content, Core Web Vitals signals, and AI-search readiness. Built by rankday.",
+    "Free audit for multi-SKU catalogs and technical part listings: collections, facets, image alt text, duplicates, and product schema.",
   path: "/tools/store-seo-audit",
 });
 
@@ -43,7 +43,7 @@ export default function StoreSeoAuditPage() {
             data-reveal-text
             style={{ maxWidth: 940, margin: "18px auto 0", fontSize: "clamp(32px, 4vw, 56px)" }}
           >
-            Audit any store for Google, <span className="it">AI search,</span> and shoppers.
+            Catalog and SKU SEO audit
           </h1>
           <p
             className="lede"

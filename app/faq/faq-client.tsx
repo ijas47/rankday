@@ -14,7 +14,7 @@ export function FAQClient() {
       <section style={{ padding: "32px 0 48px", textAlign: "center" }}>
         <div className="container">
           <h1 className="h-display" data-reveal-text style={{ maxWidth: 1100, margin: "0 auto" }}>
-            Questions buyers <span className="it">actually</span> ask.
+            Questions procurement teams ask before they sign.
           </h1>
         </div>
       </section>
@@ -34,10 +34,7 @@ export function FAQClient() {
                     letterSpacing: "-0.005em",
                   }}
                 >
-                  Got a different one?{" "}
-                  <span className="serif" style={{ color: "var(--purple)" }}>
-                    Send us a WhatsApp.
-                  </span>
+                  A different catalog question? Book the 20-minute audit and we will answer it on your live site.
                 </p>
                 <div style={{ display: "flex", gap: 8, marginTop: 20, flexWrap: "wrap" }}>
                   <a

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta, faqPageSchema, type FaqItem } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { FaqSection } from "@/components/faq-section";
@@ -6,16 +7,16 @@ import { AUDIT_PRICE_RANGE, FREE_PROMPT_COUNT, FULL_PROMPT_COUNT } from "@/lib/a
 import { AiVisibilityReportClient } from "./report-client";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free AI Visibility Report. Buyer Prompts + Fixes.",
+  title: "Industrial AI Shortlist Check",
   description:
-    "Free AI visibility report with zero AI API cost: 20 buyer prompts, site readiness signals, and 5 fixes. Live ChatGPT, Perplexity, and Gemini mention checks available as a paid audit. By rankday.",
+    "Free check: 20 buyer prompts for industrial suppliers, site readiness signals, and 5 priority fixes. Live ChatGPT, Perplexity, and Claude mention audits are a paid follow-up.",
   path: "/tools/ai-visibility-report",
 });
 
 const faqs: FaqItem[] = [
   {
     q: "Does the free report call ChatGPT or other AI APIs?",
-    a: "No. The free tool never calls paid AI APIs. It generates a tailored buyer-prompt plan, runs free HTTP site-readiness checks (same cost class as our AEO Score), and gives five concrete fixes. Free tools are not cost centres.",
+    a: "The free tool does not call paid AI APIs. It generates a tailored buyer-prompt plan, runs HTTP site-readiness checks (same cost class as the Supplier AI Readiness Score), and gives five concrete fixes. Live model checks stay in the paid audit.",
   },
   {
     q: "What do I get for free?",
@@ -48,15 +49,15 @@ export default function AiVisibilityReportPage() {
             data-reveal-text
             style={{ maxWidth: 920, margin: "18px auto 0", fontSize: "clamp(32px, 4vw, 56px)" }}
           >
-            Your AI visibility <span className="it">prompt plan</span>
+            Industrial AI shortlist check
           </h1>
           <p
             className="lede"
             data-reveal
             style={{ marginTop: 24, maxWidth: 680, marginLeft: "auto", marginRight: "auto" }}
           >
-            Free report: {FULL_PROMPT_COUNT} buyer prompts, free site readiness signals, and five fixes.
-            Live “does ChatGPT mention you?” checks stay in the paid audit ,  so free tools never burn model budget.
+            Free report: {FULL_PROMPT_COUNT} buyer prompts, site readiness signals, and five fixes.
+            Live mention checks across ChatGPT, Perplexity, and Claude are part of the paid audit.
           </p>
         </div>
       </section>
@@ -65,16 +66,11 @@ export default function AiVisibilityReportPage() {
 
       <div style={{ marginTop: 8, textAlign: "center", padding: "0 16px 8px" }}>
         <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 8 }}>
-          Ready for hands-off results instead of just a plan?
+          Want these fixes implemented on the catalog and spec pages?
         </p>
-        <a
-          href="https://wa.me/971565981209?text=I%20want%20rankday%20to%20implement%20my%20AI%20visibility%20fixes%20in%2090%20days"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary btn-sm"
-        >
-          We implement this in 90 days
-        </a>
+        <Link href="/book" className="btn btn-primary btn-sm">
+          Book a 20-min audit
+        </Link>
       </div>
 
       <FaqSection

@@ -3,160 +3,95 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Icon } from "./icons";
-import { easeDrawer, easeOut } from "@/lib/motion";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/results", label: "Results" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/ecommerce", label: "Ecommerce" },
-  { href: "/tools", label: "Tools" },
-  { href: "/industries", label: "Industries" },
-  { href: "/blog", label: "Blog" },
-  { href: "/faq", label: "FAQ" },
-];
+import { AUDIT_HREF, coreWork, freeTools, whoWeHelp } from "@/lib/site";
 
 export function Nav() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [elevated, setElevated] = useState(false);
-  const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setElevated(y > 10);
-  });
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    setMenuOpen(false);
+    setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [open]);
 
   return (
     <>
-      <div className="nav-wrap">
-        <motion.nav
-          className="nav container"
-          style={{
-            boxShadow: elevated
-              ? "0 14px 40px rgba(74,43,240,0.12)"
-              : "0 8px 28px rgba(74,43,240,0.06)",
-          }}
-          initial={reduce ? false : { y: -16, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.45, ease: easeOut }}
-        >
-          <Link className="nav-logo" href="/" aria-label="rankday home">
-            <span className="logo-rank">rank</span>
-            <span className="logo-day">day</span>
-            <span className="logo-dot">.</span>
-          </Link>
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link href="/" className="wordmark" aria-label="rankday home">
+          rankday<span className="wordmark-dot">.</span>
+        </Link>
 
-          <div className="nav-links">
-            {links.map((l) => {
-              const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
-              return (
-                <Link key={l.href} href={l.href} className={active ? "active" : ""}>
-                  {l.label}
-                </Link>
-              );
-            })}
+        <nav className="site-nav" aria-label="Primary">
+          <div className="nav-drop">
+            <button type="button" aria-haspopup="true">Services</button>
+            <div className="nav-panel">
+              <div>
+                <h3>Core work</h3>
+                {coreWork.map((item) => (
+                  <Link key={item.href} href={item.href}>{item.label}</Link>
+                ))}
+              </div>
+              <div>
+                <h3>Who we help</h3>
+                {whoWeHelp.map((item) => (
+                  <Link key={item.href} href={item.href}>{item.label}</Link>
+                ))}
+              </div>
+            </div>
           </div>
+          <div className="nav-drop">
+            <button type="button" aria-haspopup="true">Free tools</button>
+            <div className="nav-panel tools">
+              <div>
+                <h3>Live diagnostics</h3>
+                {freeTools.map((item) => (
+                  <Link key={item.href} href={item.href}>{item.label}</Link>
+                ))}
+                <Link href="/ai-visibility-tracker">AI Visibility Tracker</Link>
+              </div>
+            </div>
+          </div>
+          <Link href="/how-it-works" className={pathname.startsWith("/how-it-works") ? "active" : ""}>How it works</Link>
+          <Link href="/pricing" className={pathname.startsWith("/pricing") ? "active" : ""}>Pricing</Link>
+          <Link href="/faq" className={pathname.startsWith("/faq") ? "active" : ""}>FAQ</Link>
+        </nav>
 
-          <div className="nav-right">
-            <a
-              href="https://wa.me/971565981209"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary btn-sm nav-cta"
-            >
-              Start your 90 days
-              <span className="btn-icon">
-                <Icon.Arrow />
-              </span>
-            </a>
-            <button
-              className="nav-burger"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <span className={menuOpen ? "burger-line open-1" : "burger-line"} />
-              <span className={menuOpen ? "burger-line open-2" : "burger-line"} />
-              <span className={menuOpen ? "burger-line open-3" : "burger-line"} />
-            </button>
-          </div>
-        </motion.nav>
+        <div className="site-header-cta">
+          <Link href="/tools/ai-visibility-report" className="btn btn-ghost btn-sm">Run free AI check</Link>
+          <Link href={AUDIT_HREF} className="btn btn-primary btn-sm">Book a 20-min audit</Link>
+          <button className="site-burger" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            <span className={open ? "burger-line open-1" : "burger-line"} />
+            <span className={open ? "burger-line open-2" : "burger-line"} />
+            <span className={open ? "burger-line open-3" : "burger-line"} />
+          </button>
+        </div>
       </div>
+    </header>
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            className="mobile-sheet open"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: easeOut }}
-            onClick={() => setMenuOpen(false)}
-          >
-            <motion.div
-              className="mobile-sheet-inner"
-              initial={reduce ? false : { opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.28, ease: easeDrawer }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {links.map((l, i) => {
-                const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
-                return (
-                  <motion.div
-                    key={l.href}
-                    initial={reduce ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.03 * i, duration: 0.25, ease: easeOut }}
-                  >
-                    <Link
-                      href={l.href}
-                      className={`mobile-sheet-link ${active ? "active" : ""}`}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      {l.label}
-                      <span style={{ display: "inline-flex", color: "var(--purple)" }}>
-                        <Icon.Arrow style={{ width: 18, height: 18 }} />
-                      </span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-              <a
-                href="https://wa.me/971565981209"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-                style={{ marginTop: 16, width: "100%", justifyContent: "space-between" }}
-                onClick={() => setMenuOpen(false)}
-              >
-                Start your 90 days
-                <span className="btn-icon">
-                  <Icon.Arrow />
-                </span>
-              </a>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      <div className={open ? "mobile-nav open" : "mobile-nav"}>
+        <details>
+          <summary>Services</summary>
+          {coreWork.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          {whoWeHelp.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+        </details>
+        <details>
+          <summary>Free tools</summary>
+          {freeTools.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          <Link href="/ai-visibility-tracker">AI Visibility Tracker</Link>
+        </details>
+        <Link href="/how-it-works">How it works</Link>
+        <Link href="/pricing">Pricing</Link>
+        <Link href="/faq">FAQ</Link>
+        <Link href="/tools/ai-visibility-report" className="btn btn-ghost">Run free AI check</Link>
+        <Link href={AUDIT_HREF} className="btn btn-primary">Book a 20-min audit</Link>
+      </div>
     </>
   );
 }

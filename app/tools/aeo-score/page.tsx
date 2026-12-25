@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta, faqPageSchema, type FaqItem } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { FaqSection } from "@/components/faq-section";
 import { AeoClient } from "./aeo-client";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free AEO Score. Is Your Site Visible to AI Search?",
+  title: "Supplier AI Readiness Score",
   description:
-    "Check how visible your website is to ChatGPT, Perplexity, Claude, and Google AI. Free instant AEO score with the exact fixes that get you cited. By rankday.",
+    "Instant score of schema, entity structure, and extractability for ChatGPT, Perplexity, Claude, and Google AI Overviews.",
   path: "/tools/aeo-score",
 });
 
@@ -43,7 +44,7 @@ export default function AeoScorePage() {
             data-reveal-text
             style={{ maxWidth: 880, margin: "18px auto 0", fontSize: "clamp(32px, 4vw, 56px)" }}
           >
-            How visible is your site to <span className="it">AI search?</span>
+            Supplier AI readiness score
           </h1>
           <p
             className="lede"
@@ -60,11 +61,11 @@ export default function AeoScorePage() {
 
       <div style={{ marginTop: 32, textAlign: "center" }}>
         <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 8 }}>
-          Ready for hands-off results instead of just a score?
+          Want the score turned into a 90-day catalog and spec-page sprint?
         </p>
-        <a href="https://wa.me/971565981209" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-          Start your 90-day service
-        </a>
+        <Link href="/book" className="btn btn-primary btn-sm">
+          Book a 20-min audit
+        </Link>
       </div>
 
       <FaqSection

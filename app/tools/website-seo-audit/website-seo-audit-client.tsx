@@ -174,7 +174,7 @@ export function WebsiteSeoAuditClient() {
             type="text"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="rank-day.com"
+            placeholder="manufacturer.com"
             aria-label="Website URL"
             style={{
               flex: "1 1 320px",
@@ -234,7 +234,7 @@ export function WebsiteSeoAuditClient() {
                 </div>
                 <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 12, margin: "10px 0 0", lineHeight: 1.45 }}>
                   Downloads a Markdown dump of crawled page text + a Claude strategy prompt.
-                  {report.contentPackPages ? ` ${report.contentPackPages} pages included.` : ""} No AI API cost — feed it to Claude yourself.
+                  {report.contentPackPages ? ` ${report.contentPackPages} pages included.` : ""} No AI API cost. Feed it to Claude yourself.
                 </p>
                 <p style={{ color: "rgba(255,255,255,0.74)", fontSize: 16, lineHeight: 1.6, margin: "12px 0 0" }}>
                   Crawled {report.stats.crawled} pages
@@ -416,7 +416,7 @@ export function WebsiteSeoAuditClient() {
                       <strong style={{ color: "var(--ink)" }}>Fix:</strong> {activeIssueGroup.fix}
                     </p>
                     <p style={{ color: "var(--muted)", fontSize: 13, marginTop: 8 }}>
-                      Affects {activeIssueGroup.count} URL{activeIssueGroup.count === 1 ? "" : "s"} — shown in the table below.
+                      Affects {activeIssueGroup.count} URL{activeIssueGroup.count === 1 ? "" : "s"}. Listed in the table below.
                     </p>
                   </>
                 ) : (
@@ -489,7 +489,7 @@ function GridRow({ row }: { row: CrawledUrl }) {
         </span>
       </td>
       <td style={{ ...tdStyle, textAlign: "center" }}>
-        <span style={{ color: statusColor(row.status), fontWeight: 800 }}>{row.status || "—"}</span>
+        <span style={{ color: statusColor(row.status), fontWeight: 800 }}>{row.status || "n/a"}</span>
       </td>
       <td style={tdStyle}>
         <span style={{ color: row.indexable ? "#16a34a" : "#dc2626", fontWeight: 700 }}>{row.indexabilityReason}</span>
@@ -798,12 +798,12 @@ function buildReportHtml(report: SiteAuditReport): string {
   const urlRows = report.urls
     .map(
       (row) =>
-        `<tr><td>${esc(row.url)}</td><td class="num" style="color:${statusColor(row.status)}">${row.status || "—"}</td><td>${esc(row.indexabilityReason)}</td><td>${esc(row.title) || '<em style="color:#dc2626">missing</em>'}</td><td class="num">${row.descLength}</td><td class="num">${row.wordCount}</td><td class="num">${row.depth}</td><td class="num">${row.inlinks}</td></tr>`,
+        `<tr><td>${esc(row.url)}</td><td class="num" style="color:${statusColor(row.status)}">${row.status || "n/a"}</td><td>${esc(row.indexabilityReason)}</td><td>${esc(row.title) || '<em style="color:#dc2626">missing</em>'}</td><td class="num">${row.descLength}</td><td class="num">${row.wordCount}</td><td class="num">${row.depth}</td><td class="num">${row.inlinks}</td></tr>`,
     )
     .join("");
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEO audit — ${esc(report.domain)}</title>
+<title>SEO audit: ${esc(report.domain)}</title>
 <style>
   :root{color-scheme:light}
   *{box-sizing:border-box}
@@ -825,7 +825,7 @@ function buildReportHtml(report: SiteAuditReport): string {
   td:first-child{word-break:break-all}
 </style></head><body><div class="wrap">
 <header>
-  <p class="sub">Website SEO audit — rank-day.com</p>
+  <p class="sub">Website SEO audit, rank-day.com</p>
   <h1>${esc(report.domain)}</h1>
   <div class="score">${report.score}<span style="font-size:18px;color:#94a3b8"> / 100 · ${esc(report.rating)}</span></div>
   <p class="sub" style="margin-top:10px">Crawled ${report.stats.crawled} URLs${report.stats.notCrawled ? ` (${report.stats.notCrawled} more discovered)` : ""} · avg ${report.stats.avgResponseMs} ms · ${new Date(report.generatedAt).toUTCString()}</p>

@@ -1,230 +1,247 @@
 import type { Metadata } from "next";
-import { pageMeta, faqPageSchema, serviceSchema, type FaqItem } from "@/lib/seo";
-import { JsonLd } from "@/components/json-ld";
-import { FaqSection } from "@/components/faq-section";
 import Link from "next/link";
-import { Icon } from "@/components/icons";
-import { Marquee } from "@/components/marquee";
-import { HomeHero } from "@/components/home-hero";
+import { pageMeta, faqPageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { BuyerPreview } from "@/components/buyer-preview";
+import { DomainLauncher } from "@/components/domain-launcher";
+import { FounderProof } from "@/components/founder-proof";
+import { LeadBar } from "@/components/lead-bar";
+import { freeTools, homeFaqs, plans } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "SEO Agency. Top 3 Rankings + AI Citations in 90 Days.",
+  title: "Get shortlisted on Google and ChatGPT",
   description:
-    "rankday rebuilds your site, ranks it top-3 on Google, and gets you cited by ChatGPT, Perplexity & Claude. One fixed price, 90-day guarantee.",
+    "SEO and AI search for industrial manufacturers and technical suppliers. Fixed 90-day sprints that turn catalogs and spec sheets into qualified RFQs.",
   path: "/",
 });
 
-const audience = [
-  "Local services",
-  "B2B SaaS",
-  "Agencies",
-  "Consultancies",
-  "Professional services",
-  "Clinics",
-  "Law firms",
-  "Real estate",
-  "Hospitality",
+const pains = [
+  ["01", "Competitors with weaker specs own page one and AI answers.", "When an engineer searches a part type or asks ChatGPT for three certified suppliers, the company with structured pages gets the RFQ."],
+  ["02", "Your best product data is trapped inside PDFs.", "Crawlers and AI models struggle to parse scanned brochures and unindexed tables. Your technical advantage stays invisible online."],
+  ["03", "Trade shows and outbound reps cost more every year.", "Relying on exhibitions and distributor referrals leaves the pipeline thin between cycles."],
+  ["04", "Past agencies shipped traffic reports with zero extra RFQs.", "Generic SEO shops write shallow blog posts for readers who never buy industrial volume."],
 ];
 
-const markets: Array<[string, string]> = [
-  ["India", "lilac"],
-  ["UAE", "pink"],
-  ["UK", "peach"],
-  ["US", "yellow"],
-  ["Canada", "mint"],
-  ["Australia", "lilac"],
-  ["Singapore", "pink"],
-  ["Ireland", "peach"],
-  ["New Zealand", "mint"],
+const pillars = [
+  ["01", "Industrial and technical B2B only.", "We work with manufacturers, OEMs, and technical suppliers. Tolerances, materials, certifications, and application pages are the job."],
+  ["02", "Senior execution from day one.", "The operator who audits your site on the intro call runs the roadmap and the implementation."],
+  ["03", "Bottom-of-funnel pages first.", "Part categories, application pages, alternative comparisons, and RFQ paths come before general articles."],
+  ["04", "Clear 90-day finish line.", "Start with a fixed-price 90-day build so you own a fast, structured catalog. Continue monthly only if you want more pages and authority."],
 ];
 
-const homeFaqs: FaqItem[] = [
-  {
-    q: "What does rankday actually deliver in 90 days?",
-    a: "A rebuilt website, top-3 Google rankings for your agreed keywords, and citations in AI search (ChatGPT, Perplexity, Claude, Google AI), all for one fixed price, with a top-3 guarantee on 90% of agreed keywords or we keep working free.",
-  },
-  {
-    q: "How much does it cost?",
-    a: "One fixed price per 90-day engagement: Standard $4,900, Growth $7,900, Commerce (Shopify/ecom) $9,900, Commerce Scale $14,900 (USD, with local pricing in AED, GBP, and INR). No retainers and no long contracts.",
-  },
-  {
-    q: "What's the guarantee?",
-    a: "If you're not in the top 3 on Google for 90% of your agreed keywords by day 90, we keep working at no extra cost until you are. Keyword scope is agreed and fixed in writing before work starts.",
-  },
-  {
-    q: "Which markets do you work in?",
-    a: "India (including Kerala and all major cities), the UAE, UK, US, Canada, Australia, Singapore, Ireland, and New Zealand. Malayalam-language SEO is available across Kerala, and Arabic in the UAE and GCC, both at no extra cost.",
-  },
-  {
-    q: "How much of my time does it take?",
-    a: "Almost none. You approve the keyword list and the site in week 1, then answer two short questions a week. We handle everything else.",
-  },
+const stages = [
+  ["01", "Audit and commercial keyword map (Week 1)", "Lock target commercial keywords, part categories, and 20 to 40 real AI buyer prompts in writing."],
+  ["02", "Technical and catalog architecture (Weeks 2 to 4)", "Fix crawl traps, rebuild slow templates, convert key PDF spec sheets into indexable HTML tables, and deploy Product, Organization, and FAQ schema."],
+  ["03", "Commercial money pages (Weeks 3 to 8)", "Publish high-intent category pages, material and application guides, and vendor comparison pages with RFQ forms above the fold."],
+  ["04", "AI citations and trade authority (Weeks 5 to 10)", "Place the brand on industrial directories, trade publications, and third-party sources that models pull into shortlists."],
+  ["05", "RFQ attribution and day-90 review (Weeks 8 to 12)", "Track rankings, AI prompt share of voice, spec-sheet downloads, and quote requests in one scoreboard."],
 ];
 
-const homeServiceLd = serviceSchema({
-  name: "90-Day SEO & AEO Engagement",
-  description:
-    "rankday rebuilds your website, ranks it in the Google top 3, and gets you cited by AI search engines, in a fixed 90-day engagement with a top-3 ranking guarantee.",
-  path: "/",
-  areaServed: [
-    "India",
-    "United Arab Emirates",
-    "United Kingdom",
-    "United States",
-    "Canada",
-    "Australia",
-    "Singapore",
-    "Ireland",
-    "New Zealand",
-  ],
-  offer: { price: "4900", currency: "USD" },
-});
+const compare: Array<[string, string, string, string]> = [
+  ["Focus", "Industrial manufacturers, OEMs, and technical suppliers", "Mixed local, SaaS, and consumer accounts", "Whoever has time between production jobs"],
+  ["Pricing model", "Fixed 90-day sprint, then optional monthly", "Open monthly retainer", "Salary plus a stack of tools"],
+  ["Catalog and PDF specs", "HTML spec tables and collection architecture", "Blog posts, specs left in PDFs", "PDFs stay in the downloads folder"],
+  ["AI search (AEO/GEO)", "Buyer prompts tracked on ChatGPT, Perplexity, Claude, and Google", "Rarely measured", "Occasional manual checks"],
+  ["Primary KPI", "RFQs and shortlist presence", "Traffic and ranking reports", "Activity, not quote requests"],
+];
 
 export default function HomePage() {
   return (
     <div className="page-enter">
-      <HomeHero />
+      <section className="ind-hero">
+        <div className="container ind-hero-grid">
+          <div>
+            <p className="eyebrow">SEO and AI search for industrial manufacturers</p>
+            <h1 className="ind-h1">Get shortlisted on Google and ChatGPT when buyers search for suppliers.</h1>
+            <p className="ind-lede">
+              We turn buried product catalogs, PDF spec sheets, and generic manufacturer websites into steady inbound RFQs. Fixed 90-day foundation sprints or monthly growth programs.
+            </p>
+            <div className="ind-actions">
+              <Link className="btn btn-primary" href="/book">Book a 20-min pipeline audit</Link>
+              <Link className="btn btn-ghost" href="/tools/ai-visibility-report">Run free AI shortlist check</Link>
+            </div>
+            <p className="ind-micro">Fixed scope. Transparent pricing. Senior operator execution.</p>
+          </div>
+          <div>
+            <BuyerPreview />
+            <DomainLauncher />
+          </div>
+        </div>
+      </section>
 
-      <Marquee
-        items={["90 days", "One price", "Top 3 on Google", "Cited by ChatGPT", "Shopify + SEO", "Done by day 90"]}
-        speed={36}
-      />
+      <section className="section band-dark">
+        <div className="container proof-grid">
+          <FounderProof />
+          <div className="stat-grid">
+            <article className="stat-card">
+              <strong>90 days</strong>
+              <p>Fixed sprint to rebuild technical SEO, catalog structure, and AI readiness.</p>
+            </article>
+            <article className="stat-card">
+              <strong>20+ prompts</strong>
+              <p>Buyer queries tracked across ChatGPT, Perplexity, Claude, and Google.</p>
+            </article>
+            <article className="stat-card">
+              <strong>16 years</strong>
+              <p>Commercial B2B growth, GTM, and technical search experience.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      {/* THE OFFER — editorial ledger, no repeated stat-card template */}
       <section className="section">
         <div className="container">
-          <div className="offer-split">
-            <div data-reveal className="offer-lead">
-              <h2 className="h1">
-                Built around a <span className="it">finish line</span>, not a retainer.
-              </h2>
-              <p className="body lg" style={{ marginTop: 20 }}>
-                Most agencies bill you monthly and hope. We agree the keywords in writing, fix one price,
-                and work to a date. Top&nbsp;3 on 90% of that list by day&nbsp;90, or we keep going free.
-              </p>
-              <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: 10 }}>
-                <Link href="/results" className="btn btn-ghost btn-sm">
-                  See case studies<span className="btn-icon"><Icon.Arrow /></span>
-                </Link>
-                <Link href="/pricing" className="btn btn-primary btn-sm">
-                  View pricing<span className="btn-icon"><Icon.Arrow /></span>
-                </Link>
-              </div>
-            </div>
-
-            <ol data-reveal-stagger className="offer-ledger">
-              {[
-                { k: "01", t: "A website that can actually rank", d: "A new 5–12 page site, rebuilt for Core Web Vitals, schema, and clean structure — not a patch on the old one." },
-                { k: "02", t: "Top-3 on the keywords you name", d: "Scope agreed and locked before day one. Tracked on a written scoreboard you can check any day." },
-                { k: "03", t: "Cited by the AI engines buyers use", d: "Structured so ChatGPT, Perplexity, Claude and Google AI can understand and recommend your business." },
-                { k: "04", t: "One price. No retainer trap.", d: "Fixed for the full 90-day build. When the finish line is met, you own the result — no monthly leash." },
-              ].map((r) => (
-                <li key={r.k} className="offer-item">
-                  <span className="offer-item-k">{r.k}</span>
-                  <div>
-                    <h3 className="offer-item-t">{r.t}</h3>
-                    <p className="offer-item-d">{r.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <p className="eyebrow">The industrial search gap</p>
+          <h2 className="h1" style={{ maxWidth: "18ch", marginTop: 12 }}>Four reasons buyers pick your competitors before they ever see your quote.</h2>
+          <div className="pain-grid" style={{ marginTop: 28 }}>
+            {pains.map(([n, t, d]) => (
+              <article key={n} className="pain-card">
+                <span className="num">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
+            ))}
           </div>
-          <p style={{ marginTop: 28, fontSize: 13, color: "var(--muted)", maxWidth: 640 }}>
-            Individual results vary by competition, domain history, and how fast approvals move.
-            See example engagements on the results page.
+        </div>
+      </section>
+
+      <section className="section band-tint">
+        <div className="container">
+          <p className="eyebrow">Built for technical B2B</p>
+          <h2 className="h1" style={{ maxWidth: "20ch", marginTop: 12 }}>Built for procurement cycles, spec sheets, and qualified RFQs.</h2>
+          <div className="pillar-grid" style={{ marginTop: 28 }}>
+            {pillars.map(([n, t, d]) => (
+              <article key={n} className="pillar-card">
+                <span className="num">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band-dark">
+        <div className="container">
+          <p className="eyebrow">Free diagnostic tools</p>
+          <h2 className="h1" style={{ color: "var(--on-dark)", maxWidth: "22ch", marginTop: 12 }}>Check where your catalog is leaking RFQs before we ever get on a call.</h2>
+          <p className="ind-lede" style={{ color: "var(--on-dark-muted)" }}>Run these live on your own domain. Keep the reports.</p>
+          <div className="tool-grid" style={{ marginTop: 28 }}>
+            {freeTools.map((tool) => (
+              <article key={tool.href} className="tool-card">
+                <span className="badge">{tool.badge}</span>
+                <h3>{tool.label}</h3>
+                <p>{tool.body}</p>
+                <Link href={tool.href}>{tool.cta} →</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="how">
+        <div className="container">
+          <p className="eyebrow">Execution sequence</p>
+          <h2 className="h1" style={{ maxWidth: "18ch", marginTop: 12 }}>From buried catalog to inbound RFQ engine in five stages.</h2>
+          <div className="stage-list" style={{ marginTop: 20 }}>
+            {stages.map(([n, t, d]) => (
+              <article key={n} className="stage">
+                <span className="num">{n}</span>
+                <div>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }} id="pricing">
+        <div className="container">
+          <p className="eyebrow">Transparent pricing</p>
+          <h2 className="h1" style={{ marginTop: 12 }}>Fixed-price 90-day sprints. Optional ongoing growth.</h2>
+          <div className="price-grid" style={{ marginTop: 28 }}>
+            {plans.map((plan) => (
+              <article key={plan.id} className={plan.featured ? "price-card featured" : "price-card"}>
+                {plan.featured ? <span className="badge">Most popular</span> : <span className="num">{plan.cadence}</span>}
+                <h3>{plan.name}</h3>
+                <span className="price">{plan.price}</span>
+                <p>{plan.payment}</p>
+                <p>{plan.fit}</p>
+                <ul>
+                  {plan.includes.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <Link className={plan.featured ? "btn btn-primary" : "btn btn-ghost"} href={`/book?plan=${plan.id}`}>{plan.cta}</Link>
+              </article>
+            ))}
+          </div>
+          <p style={{ marginTop: 18 }}>
+            <Link href="/pricing">Need multi-thousand SKU enterprise catalog work or regional pricing (USD, GBP, EUR, AED, INR)? View full pricing details →</Link>
           </p>
-        </div>
-      </section>
-
-      {/* AUDIENCE + MARKETS */}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div data-reveal className="r-header">
-            <h2 className="h1">Built for businesses that need leads now.</h2>
-            <p className="body lg">High-ticket, high-intent categories where one more top-3 keyword pays for the whole engagement.</p>
-          </div>
-          <div data-reveal-stagger className="r-2">
-            <div className="card" style={{ padding: 32 }}>
-              <p className="eyebrow" style={{ marginBottom: 18 }}>Who it&rsquo;s for</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {audience.map((a, i) => <span key={i} className="pill">{a}</span>)}
-              </div>
-            </div>
-            <div className="card" style={{ padding: 32 }}>
-              <p className="eyebrow" style={{ marginBottom: 18 }}>Markets</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {markets.map(([m, c], i) => <span key={i} className={`pill card-${c}`}>{m}</span>)}
-              </div>
-              <p style={{ marginTop: 16, fontSize: 13, color: "var(--muted)" }}>English-primary, with Arabic in UAE/GCC and Malayalam across Kerala at no extra cost.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DIFFERENTIATOR TABLE - EXTRACTABLE */}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div data-reveal className="r-header">
-            <h2 className="h1">rankday vs traditional SEO retainers</h2>
-            <p className="body lg">Source: 50+ client deliveries, 2025-2026 internal data.</p>
-          </div>
-          <div data-reveal style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", minWidth: 720, borderCollapse: "collapse", fontSize: 14 }}>
+          <div style={{ marginTop: 28, overflowX: "auto" }}>
+            <table className="compare">
               <thead>
-                <tr style={{ borderBottom: "2px solid var(--hairline)" }}>
-                  <th style={{ textAlign: "left", padding: "12px 8px" }}></th>
-                  <th style={{ textAlign: "left", padding: "12px 8px", color: "var(--purple)", fontWeight: 700 }}>rankday</th>
-                  <th style={{ textAlign: "left", padding: "12px 8px" }}>Typical retainer agency</th>
+                <tr>
+                  <th></th>
+                  <th>rankday</th>
+                  <th>Generalist SEO agencies</th>
+                  <th>DIY / in-house generalist</th>
                 </tr>
               </thead>
               <tbody>
-                <tr style={{ borderBottom: "1px solid var(--hairline)" }}><td style={{ padding: "12px 8px", fontWeight: 600 }}>Price model</td><td style={{ padding: "12px 8px" }}>One fixed price. 90 days.</td><td style={{ padding: "12px 8px" }}>Monthly retainer, 6-12 months minimum</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--hairline)" }}><td style={{ padding: "12px 8px", fontWeight: 600 }}>Guarantee</td><td style={{ padding: "12px 8px" }}>Top 3 on 90% or we keep working free</td><td style={{ padding: "12px 8px" }}>“We’ll do our best”</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--hairline)" }}><td style={{ padding: "12px 8px", fontWeight: 600 }}>Website</td><td style={{ padding: "12px 8px" }}>New custom 5-12 page site included</td><td style={{ padding: "12px 8px" }}>“Optimise your existing site”</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--hairline)" }}><td style={{ padding: "12px 8px", fontWeight: 600 }}>AI Citations (AEO)</td><td style={{ padding: "12px 8px" }}>Built in. Tracked weekly.</td><td style={{ padding: "12px 8px" }}>Rarely offered or tracked</td></tr>
-                <tr><td style={{ padding: "12px 8px", fontWeight: 600 }}>Finish line</td><td style={{ padding: "12px 8px" }}>Day 90. Done or free extension.</td><td style={{ padding: "12px 8px" }}>Ongoing monthly fees</td></tr>
+                {compare.map((row) => (
+                  <tr key={row[0]}>
+                    <td data-label="">{row[0]}</td>
+                    <td data-label="rankday">{row[1]}</td>
+                    <td data-label="Generalist SEO agencies">{row[2]}</td>
+                    <td data-label="DIY / in-house generalist">{row[3]}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      {/* FREE TOOLS FUNNEL */}
-      <section className="section">
+      <section className="section band-tint">
         <div className="container">
-          <div data-reveal className="r-header">
-            <h2 className="h1">Free tools that prove the model.</h2>
-            <p className="body lg">Use them. See the gaps. Then decide if you want the full service.</p>
-          </div>
-          <div data-reveal-stagger className="r-3">
+          <div className="step-row">
             {[
-              { href: "/tools/ai-visibility-report", title: "Free AI Visibility Report", body: "20 buyer prompts AI answers, site readiness check, and 5 fixes to get recommended." },
-              { href: "/tools/aeo-score", title: "Free AEO Score", body: "Instant score + exact fixes to get cited by ChatGPT, Perplexity, Claude." },
-              { href: "/tools/website-seo-audit", title: "Free Website SEO Audit", body: "Technical + schema + AI-readiness in one clean report." },
-            ].map((t, i) => (
-              <Link key={i} href={t.href} className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12, textDecoration: "none" }}>
-                <h3 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>{t.title}</h3>
-                <p className="body" style={{ margin: 0 }}>{t.body}</p>
-                <span style={{ marginTop: "auto", color: "var(--purple)", fontWeight: 600, fontSize: 14 }}>Run it free →</span>
-              </Link>
+              ["01", "20-minute audit call", "We walk your live site, catalog structure, and current AI visibility. Zero slide decks."],
+              ["02", "Written 90-day roadmap", "You review the exact keyword list, target buyer prompts, and deliverables before signing."],
+              ["03", "Week-one execution", "Implementation starts immediately with weekly Loom updates."],
+            ].map(([n, t, d]) => (
+              <article key={n} className="step-card">
+                <span className="num">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
             ))}
           </div>
-          <p style={{ marginTop: 16, fontSize: 13, color: "var(--muted)" }}>These tools are free forever. Many users start here and then book the 90-day service.</p>
-        </div>
-      </section>
-
-      <FaqSection heading="Common questions." intro="The questions businesses ask before they start." items={homeFaqs} />
-
-      <section style={{ padding: "0 32px 64px" }}>
-        <div className="container" style={{ padding: 0 }}>
-          <div data-reveal className="band-purple r-band">
-            <h2 className="h1" style={{ color: "#fff" }}><span className="serif">Start</span> your 90 days.</h2>
-            <a href="https://wa.me/971565981209" target="_blank" rel="noopener noreferrer" className="btn btn-light">Start your 90 days <span className="btn-icon"><Icon.Arrow /></span></a>
+          <div style={{ marginTop: 36, maxWidth: 820 }}>
+            <h2 className="h1">Questions before you book.</h2>
+            {homeFaqs.map((item) => (
+              <details key={item.q} className="faq">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
-      <JsonLd data={homeServiceLd} />
+      <section className="section band-dark">
+        <div className="container">
+          <h2 className="h1" style={{ color: "var(--on-dark)", maxWidth: "18ch" }}>See where buyers are finding your competitors instead of you.</h2>
+          <p className="ind-lede" style={{ color: "var(--on-dark-muted)" }}>Book a 20-minute live teardown of your website, product catalog, and AI search visibility.</p>
+          <div className="ind-actions">
+            <Link className="btn btn-primary" href="/book">Book a 20-min audit</Link>
+            <Link className="btn btn-ghost" href="/tools/ai-visibility-report" style={{ color: "#f9f8f6", borderColor: "#2a2d33" }}>Run free AI shortlist check</Link>
+          </div>
+        </div>
+      </section>
+      <LeadBar />
       <JsonLd data={faqPageSchema(homeFaqs)} />
     </div>
   );

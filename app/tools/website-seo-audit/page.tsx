@@ -5,9 +5,9 @@ import { FaqSection } from "@/components/faq-section";
 import { WebsiteSeoAuditClient } from "./website-seo-audit-client";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free Website SEO Audit + Site Crawler. Score & Fix.",
+  title: "Technical and Spec-Page SEO Audit",
   description:
-    "Crawl up to 75 pages and get a free 0-100 SEO audit across technical SEO, schema, content, Core Web Vitals, and AI-search readiness ,  plus a full crawl report of every URL, broken link, redirect, and duplicate. Built by rankday.",
+    "Free crawl of up to 75 pages: Core Web Vitals signals, indexation, schema, spec-page content, and duplicate URLs.",
   path: "/tools/website-seo-audit",
 });
 
@@ -47,7 +47,7 @@ export default function WebsiteSeoAuditPage() {
             data-reveal-text
             style={{ maxWidth: 940, margin: "18px auto 0", fontSize: "clamp(32px, 4vw, 56px)" }}
           >
-            Crawl, score, and fix any website for <span className="it">Google and AI search.</span>
+            Technical and spec-page SEO audit
           </h1>
           <p
             className="lede"

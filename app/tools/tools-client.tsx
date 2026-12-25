@@ -8,45 +8,45 @@ import { easeOut, staggerContainer, staggerItem } from "@/lib/motion";
 const tools = [
   {
     href: "/tools/ai-visibility-report",
-    name: "AI Visibility Report",
-    desc: "20 buyer prompts AI assistants answer, a free site readiness check, and 5 fixes to improve recommendations. Optional full audit from $149.",
+    name: "Industrial AI Shortlist Check",
+    desc: "20 buyer prompts across ChatGPT, Perplexity, and Claude, plus 5 priority fixes for a manufacturer or technical supplier.",
     tone: "pink",
-    cta: "Get free report",
-  },
-  {
-    href: "/tools/website-seo-audit",
-    name: "Website SEO Audit",
-    desc: "Crawl up to 75 pages for a 0-100 score across technical SEO, schema, content, Core Web Vitals, and AI-search readiness, plus a full crawl report.",
-    tone: "mint",
-    cta: "Audit a website",
-  },
-  {
-    href: "/tools/store-seo-audit",
-    name: "Store SEO Audit",
-    desc: "Audit any ecommerce store across technical SEO, product schema, content, Core Web Vitals signals, and AI-search readiness. Get a 0-100 dashboard.",
-    tone: "peach",
-    cta: "Audit a store",
+    cta: "Run free check",
   },
   {
     href: "/tools/aeo-score",
-    name: "AEO Score",
-    desc: "Score how visible your site is to AI search (ChatGPT, Perplexity, Claude, Google AI), from 0 to 100, with fixes ranked by impact.",
+    name: "Supplier AI Readiness Score",
+    desc: "Instant schema, entity, and extractability score for AI engines.",
     tone: "lilac",
     cta: "Check your score",
   },
   {
+    href: "/tools/website-seo-audit",
+    name: "Technical and Spec-Page SEO Audit",
+    desc: "Crawl up to 75 pages for indexation, schema, Core Web Vitals signals, and spec-page gaps.",
+    tone: "mint",
+    cta: "Run site audit",
+  },
+  {
+    href: "/tools/store-seo-audit",
+    name: "Catalog and SKU SEO Audit",
+    desc: "Collections, faceted navigation, image alt specs, duplicate URLs, and product schema on multi-SKU catalogs.",
+    tone: "peach",
+    cta: "Audit catalog",
+  },
+  {
     href: "/tools/llms-txt",
     name: "llms.txt Generator",
-    desc: "Generate a ready-to-use llms.txt for any site in seconds. Copy, download, upload. Helps AI systems understand and cite your content.",
+    desc: "A crawler-ready llms.txt for products, specs, and certifications. Includes an industrial manufacturer example.",
     tone: "mint",
-    cta: "Generate yours",
+    cta: "Generate file",
   },
   {
     href: "/ai-visibility-tracker",
     name: "AI Visibility Tracker",
-    desc: "Track prompts, competitors, sources, sentiment, and share of voice across OpenAI, Perplexity, and Gemini for rankday clients.",
+    desc: "Prompt tracking for active clients across ChatGPT, Perplexity, and Google.",
     tone: "peach",
-    cta: "See the tracker",
+    cta: "Open tracker",
   },
 ];
 
@@ -64,7 +64,7 @@ export function ToolsClient() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             transition={{ duration: 0.75, ease: easeOut, delay: 0.05 }}
           >
-            See what Google and <span className="it">AI</span> see.
+            Check the catalog before the call.
           </motion.h1>
           <motion.p
             className="lede"
@@ -73,7 +73,7 @@ export function ToolsClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: easeOut, delay: 0.16 }}
           >
-            Six free tools that score how findable you are, then hand you the fixes that matter. No signup.
+            Five live diagnostics plus the client tracker. Run them on your domain and keep the reports.
           </motion.p>
         </div>
       </section>
@@ -149,7 +149,7 @@ export function ToolsClient() {
                 Ready for the full 90 days?
               </p>
               <p style={{ margin: "10px 0 0", fontSize: 18, fontWeight: 700, color: "var(--ink)", letterSpacing: "-0.02em" }}>
-                Website or store + SEO + AEO. One fixed price.
+                Fixed 90-day sprint for catalogs, spec pages, and AI shortlists.
               </p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>

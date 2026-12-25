@@ -66,20 +66,16 @@ export function AboutClient() {
           <div className="r-about">
             <div data-reveal>
               <h1 className="h-display" style={{ fontSize: "clamp(40px, 5vw, 78px)" }}>
-                The website is the <span className="it">easy</span> part.
+                Catalogs should produce RFQs.
               </h1>
               <p className="lede" style={{ marginTop: 26, color: "var(--ink-2)" }}>
-                rankday was started by <strong>Ijas Abdulla</strong> after 16 years building go-to-market
-                machines for B2B companies across adtech, proptech, SaaS and AI.
+                rankday was started by <strong>Ijas Abdulla</strong> after 16 years of commercial B2B growth, go-to-market, and technical search work.
               </p>
               <p className="body lg" style={{ marginTop: 18 }}>
-                The pattern never changed: strong businesses with a weak online presence, paying agencies
-                that took six months to deliver what should take three.
+                Manufacturers with real spec data were still invisible when an engineer searched a part type or asked an AI tool for three certified suppliers.
               </p>
               <p style={{ marginTop: 26, fontSize: "clamp(19px, 2.1vw, 26px)", lineHeight: 1.4, color: "var(--ink)", letterSpacing: "-0.015em", fontWeight: 600, maxWidth: "36ch" }}>
-                The game has changed. Buyers don&apos;t just Google anymore. They ask{" "}
-                <span className="serif" style={{ color: "var(--purple)" }}>ChatGPT, Perplexity and Claude.</span>{" "}
-                rankday exists to get your business cited by both.
+                Procurement teams use Google and ask ChatGPT, Perplexity, and Claude for suppliers. rankday builds the spec pages, schema, and trade citations those shortlists use.
               </p>
             </div>
 

@@ -114,7 +114,7 @@ export function StoreSeoAuditClient() {
             type="text"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="eyewa.com"
+            placeholder="catalog.manufacturer.com"
             aria-label="Store URL"
             style={{
               flex: "1 1 320px",

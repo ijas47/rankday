@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AeoReport, Check } from "@/lib/aeo-score";
 import { trackLead } from "@/lib/track";
 
@@ -23,6 +23,12 @@ export function AeoClient() {
   const [isOwnSite, setIsOwnSite] = useState(true);
   const [unlocked, setUnlocked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get("url") || params.get("domain");
+    if (preset) setUrl(preset);
+  }, []);
 
   async function runScan(e: React.FormEvent) {
     e.preventDefault();
@@ -112,7 +118,7 @@ export function AeoClient() {
             type="text"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="yourwebsite.com"
+            placeholder="manufacturer.com"
             aria-label="Website URL"
             style={{
               flex: "1 1 320px",

@@ -4,9 +4,9 @@ import { FAQClient } from "./faq-client";
 import { faqs } from "./faq-data";
 
 export const metadata: Metadata = pageMeta({
-  title: "SEO and AEO FAQ. Common Questions Answered.",
+  title: "FAQ for industrial SEO and AI search",
   description:
-    "Questions about 90-day SEO, AI citation strategy, AEO, guarantees, pricing, and how rankday works. Honest answers, no sales spin.",
+    "Timelines, existing sites, large catalogs, AI citation measurement, multi-region work, and what happens after the 90-day sprint.",
   path: "/faq",
 });
 

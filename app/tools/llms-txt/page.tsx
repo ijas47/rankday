@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta, faqPageSchema, type FaqItem } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { FaqSection } from "@/components/faq-section";
 import { LlmsClient } from "./llms-client";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free llms.txt Generator. Build Yours in Seconds.",
+  title: "llms.txt generator for manufacturers",
   description:
-    "Generate an llms.txt for any website, free. Paste a URL and get a ready-to-use llms.txt that helps ChatGPT, Perplexity, Claude, and other AI systems understand your site. By rankday.",
+    "Generate a crawler-ready llms.txt from your site, or start from the industrial manufacturer example template.",
   path: "/tools/llms-txt",
 });
 
@@ -43,7 +44,7 @@ export default function LlmsTxtPage() {
             data-reveal-text
             style={{ maxWidth: 880, margin: "18px auto 0", fontSize: "clamp(32px, 4vw, 56px)" }}
           >
-            Free <span className="it">llms.txt</span> generator
+            llms.txt generator
           </h1>
           <p
             className="lede"
@@ -60,11 +61,11 @@ export default function LlmsTxtPage() {
 
       <div style={{ marginTop: 32, textAlign: "center" }}>
         <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 8 }}>
-          Want the full service that actually gets you cited (not just the file)?
+          Want the 90-day sprint that publishes the spec pages and the file?
         </p>
-        <a href="https://wa.me/971565981209" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-          Start your 90-day service
-        </a>
+        <Link href="/book" className="btn btn-primary btn-sm">
+          Book a 20-min audit
+        </Link>
       </div>
 
       <FaqSection

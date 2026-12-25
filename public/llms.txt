@@ -1,96 +1,50 @@
 # rankday
 
-> rankday is a 90-day SEO and AI citation agency. We rebuild a business's website, rank it on Google, and get it cited by ChatGPT, Perplexity, Claude, and Google AI. One fixed price. Top-3 ranking guarantee on 90% of agreed keywords. No retainer.
+> rankday is an SEO and AI search (AEO/GEO) agency for industrial manufacturers, precision tooling makers, OEM component suppliers, industrial equipment brands, technical distributors, and testing or calibration labs. The work turns product catalogs, PDF spec sheets, and manufacturer websites into qualified RFQs from Google and from AI shortlists (ChatGPT, Perplexity, Claude, Google AI Overviews).
 
-Founded by Ijas Abdulla after 16 years of B2B go-to-market work across adtech, proptech, SaaS, and AI.
+Markets: United States, United Kingdom, European Union, UAE/GCC, and export-focused India.
 
-Pricing: Standard $4,900 USD (AED 18,000 / £3,900 / ₹3,99,000). Growth $7,900 USD (AED 29,000 / £6,200 / ₹6,49,000).
+Founder: Ijas Abdulla. 16 years of commercial B2B growth, go-to-market, and technical search work.
 
-Markets served: India (including Kerala and all 14 districts), UAE, UK, US, Canada, Australia, Singapore, Ireland, New Zealand. Malayalam available across Kerala and Arabic in the UAE and GCC, at no extra cost.
+Contact: sales@rank-day.com. WhatsApp https://wa.me/971565981209. Book a 20-minute audit: https://www.rank-day.com/book
 
-Contact: WhatsApp +971 56 598 1209. Email hello@rankday.com.
+## Pricing
 
-## Core pages
+- Foundation Sprint: $4,900 fixed, 90 days. 50% to start, 50% on day 45. Specialist fabricators, labs, and focused manufacturers under about 100 SKUs. https://www.rank-day.com/pricing
+- Catalog and Pipeline Sprint: $7,900 fixed, 90 days. Mid-size manufacturers and technical distributors, catalog architecture up to about 500 SKUs.
+- Catalog Scale Sprint: $12,900 fixed, 90 days. About 500 to 2,000+ SKUs.
+- Ongoing Growth Program: from $3,500 per month, optional after day 90.
+- Regional starting prices are published in USD, GBP, EUR, AED, and INR on the pricing page.
 
-- [Home](https://www.rank-day.com/): What rankday does. The 90-day promise.
-- [Pricing](https://www.rank-day.com/pricing): Standard and Growth plans. Local pricing for UAE, UK, US.
-- [Results](https://www.rank-day.com/results): 90-day SEO and AEO case studies with before/after metrics.
-- [How it works](https://www.rank-day.com/how-it-works): Week-by-week breakdown of the 90-day process.
-- [Who it's for](https://www.rank-day.com/who-its-for): Good fit vs not a fit.
-- [FAQ](https://www.rank-day.com/faq): Common questions about SEO, AEO, pricing, guarantees.
-- [About](https://www.rank-day.com/about): Founder background, beliefs, how rankday works.
+## Services
 
-## Educational content
+- [Technical and catalog SEO](https://www.rank-day.com/services/technical-catalog-seo)
+- [AI search (AEO/GEO)](https://www.rank-day.com/services/ai-search)
+- [Commercial and spec-page content](https://www.rank-day.com/services/spec-page-content)
+- [Trade authority and citations](https://www.rank-day.com/services/trade-authority)
+- [Site rebuild and CRO](https://www.rank-day.com/services/site-rebuild)
 
-- [What is AEO](https://www.rank-day.com/what-is-aeo): Answer Engine Optimization explained. AEO vs SEO. Why AEO matters.
-- [How to get cited by ChatGPT](https://www.rank-day.com/get-cited-by-chatgpt): The 5 signals that drive AI citations across ChatGPT, Perplexity, Claude, and Google AI.
-- [AI Visibility Tracker](https://www.rank-day.com/ai-visibility-tracker): Weekly prompt tracking, competitor share of voice, source monitoring, sentiment, and action recommendations for rankday clients.
-- [Free AI Visibility Report](https://www.rank-day.com/tools/ai-visibility-report): Free zero-API-cost report: 20 buyer prompts, site readiness signals, five fixes. Live ChatGPT/Perplexity/Gemini mention audits are paid. rankday implements fixes in 90 days.
-- [Free tools](https://www.rank-day.com/tools): AEO Score, website SEO audit, store audit, llms.txt generator, and AI Visibility Report.
+## Industries
 
-## Blog
+- [Industrial manufacturers](https://www.rank-day.com/industries/industrial-manufacturers)
+- [Precision tooling and metalworking](https://www.rank-day.com/industries/precision-tooling)
+- [OEM component suppliers](https://www.rank-day.com/industries/oem-components)
+- [Industrial equipment](https://www.rank-day.com/industries/industrial-equipment)
+- [Technical distributors](https://www.rank-day.com/industries/technical-distributors)
+- [Testing and calibration labs](https://www.rank-day.com/industries/testing-calibration)
 
-- [Blog index](https://www.rank-day.com/blog): All posts on SEO, AEO, GEO, and web design.
-- [SEO vs AEO vs GEO](https://www.rank-day.com/blog/seo-vs-aeo-vs-geo): The full breakdown of three search disciplines.
-- [How long does SEO take](https://www.rank-day.com/blog/how-long-does-seo-take): Honest timelines by scenario.
-- [How much does SEO cost](https://www.rank-day.com/blog/how-much-does-seo-cost): Every pricing model explained.
-- [How to choose an SEO agency](https://www.rank-day.com/blog/how-to-choose-an-seo-agency): 12 questions to ask before signing.
-- [What is GEO](https://www.rank-day.com/blog/what-is-geo-generative-engine-optimization): Generative Engine Optimization explained.
-- [Will AI replace Google search](https://www.rank-day.com/blog/will-ai-replace-google-search): The honest answer for 2026.
-- [Why isn't my website ranking on Google](https://www.rank-day.com/blog/why-isnt-my-website-ranking-on-google): 9 most common reasons.
-- [Do I need a new website for SEO](https://www.rank-day.com/blog/do-i-need-a-new-website-for-seo): When to rebuild vs optimise.
-- [What is Local SEO](https://www.rank-day.com/blog/what-is-local-seo): Local SEO explained, when you need it, the three core elements.
-- [Keyword research for small business](https://www.rank-day.com/blog/keyword-research-for-small-business): 30-minute method, no paid tools.
-- [What are backlinks and how to get them](https://www.rank-day.com/blog/what-are-backlinks-and-how-to-get-them): The tactics that work in 2026 and the ones that destroy domains.
-- [Schema markup for beginners](https://www.rank-day.com/blog/schema-markup-for-beginners): JSON-LD explained with copy-paste examples.
-- [Google Business Profile setup guide](https://www.rank-day.com/blog/google-business-profile-setup-guide): Complete 2026 walkthrough.
-- [How to optimise for Google AI Overviews](https://www.rank-day.com/blog/how-to-optimise-for-google-ai-overviews): Get pulled into AI Overview citations.
-- [SEO for new domains: first 90 days](https://www.rank-day.com/blog/seo-for-new-domains-first-90-days): Week-by-week plan for new sites.
-- [E-E-A-T explained](https://www.rank-day.com/blog/eeat-explained-why-google-trusts-sites): Experience, Expertise, Authoritativeness, Trustworthiness.
-- [Technical SEO checklist](https://www.rank-day.com/blog/technical-seo-checklist): 21-point checklist for any site.
-- [How to write meta titles and descriptions](https://www.rank-day.com/blog/how-to-write-meta-titles-and-descriptions): Patterns that get clicks.
-- [Mobile-first indexing explained](https://www.rank-day.com/blog/mobile-first-indexing-explained): What Google actually crawls in 2026.
-- [Internal linking strategy](https://www.rank-day.com/blog/internal-linking-strategy): Hub-and-spoke model with examples.
-- [Why did my Google ranking drop](https://www.rank-day.com/blog/why-did-my-google-ranking-drop): Diagnostic order and recovery playbooks.
-- [SEO for e-commerce stores](https://www.rank-day.com/blog/seo-for-ecommerce-stores): Product pages, categories, faceted nav, schema.
-- [AI search optimisation for B2B SaaS](https://www.rank-day.com/blog/ai-search-optimisation-for-b2b-saas): Get cited by ChatGPT and Perplexity for category queries.
-- [12 common SEO myths debunked](https://www.rank-day.com/blog/common-seo-myths-debunked): What still works vs what does not.
+## Free tools
 
-## Locations served
+- [Industrial AI Shortlist Check](https://www.rank-day.com/tools/ai-visibility-report): 20 buyer prompts and 5 priority fixes.
+- [Supplier AI Readiness Score](https://www.rank-day.com/tools/aeo-score): instant schema, entity, and citation score.
+- [Technical and Spec-Page SEO Audit](https://www.rank-day.com/tools/website-seo-audit)
+- [Catalog and SKU SEO Audit](https://www.rank-day.com/tools/store-seo-audit)
+- [llms.txt Generator](https://www.rank-day.com/tools/llms-txt)
+- [AI Visibility Tracker](https://www.rank-day.com/ai-visibility-tracker): client prompt tracking.
 
-- [SEO agency Dubai](https://www.rank-day.com/seo-agency-dubai): UAE market specifics, AED pricing, Arabic SEO.
-- [Best SEO agency Dubai](https://www.rank-day.com/best-seo-agency-dubai): Commercial SEO agency comparison page for Dubai buyers.
-- [Best web design agency Dubai](https://www.rank-day.com/best-web-design-agency-dubai): Search-ready web design page for Dubai businesses.
-- [Best AEO agency Dubai](https://www.rank-day.com/best-aeo-agency-dubai): Answer engine optimization page for AI answer visibility in Dubai.
-- [Best GEO agency Dubai](https://www.rank-day.com/best-geo-agency-dubai): Generative engine optimization page for Dubai AI search visibility.
-- [SEO agency UK](https://www.rank-day.com/seo-agency-uk): UK market, GBP pricing, async delivery.
-- [SEO agency US](https://www.rank-day.com/seo-agency-us): US market, USD pricing, fixed-price alternative to retainer agencies.
-- [SEO agency India](https://www.rank-day.com/seo-agency/india): India market, INR pricing (₹3,99,000 / ₹6,49,000), AI-search optimisation for Indian businesses.
-- [SEO agency Kerala](https://www.rank-day.com/seo-agency/kerala): Kerala market, Malayalam SEO, top-3 Google + AI citations for high-ticket Kerala businesses.
-- [SEO agency Kochi](https://www.rank-day.com/seo-agency/kochi): Kochi / Cochin — Kerala's most competitive market. Construction, interiors, marble, lighting.
-- [SEO agency Thiruvananthapuram](https://www.rank-day.com/seo-agency/thiruvananthapuram): Trivandrum market, premium homes, IT, government.
-- [SEO agency Thrissur](https://www.rank-day.com/seo-agency/thrissur): Thrissur — Kerala's gold, finance and premium home hub.
-- [SEO agency Kozhikode](https://www.rank-day.com/seo-agency/kozhikode): Kozhikode / Calicut — trade, furniture, premium homes.
-- [SEO agency Ernakulam](https://www.rank-day.com/seo-agency/ernakulam): Ernakulam district, high-ticket construction and interiors.
-- Kerala districts also covered: Kollam, Pathanamthitta, Alappuzha, Kottayam, Idukki, Palakkad, Malappuram, Wayanad, Kannur, Kasaragod — each at rank-day.com/seo-agency/[district].
-- Kerala towns also covered: Kakkanad, Aluva, Guruvayur, Munnar, Thalassery, Manjeri, Perinthalmanna, Pala, Kanhangad.
-- [All locations](https://www.rank-day.com/locations): Full list of markets served.
+## Reference
 
-## Industries served
-
-- [SEO for SaaS](https://www.rank-day.com/seo-for-saas): Category, comparison, alternative, feature, integration keywords for B2B software.
-- [SEO for law firms](https://www.rank-day.com/seo-for-law-firms): Practice area pages, local SEO, E-E-A-T for legal content.
-- [SEO for clinics](https://www.rank-day.com/seo-for-clinics): Treatment pages, Google Business Profile, healthcare AEO.
-- [SEO for plumbers](https://www.rank-day.com/seo-for-plumbers): Emergency, install, repair, location keyword targeting.
-- [SEO for electricians](https://www.rank-day.com/seo-for-electricians): Fault, install, commercial, location targeting.
-- [SEO for contractors](https://www.rank-day.com/seo-for-contractors): Residential, commercial, specialist project targeting.
-- [SEO for interior designers](https://www.rank-day.com/seo-for-interior-designers): Style, space type, sector targeting.
-- [SEO for fit out companies](https://www.rank-day.com/seo-for-fit-out-companies): Office, retail, hospitality, turnkey targeting.
-- [SEO for facilities management](https://www.rank-day.com/seo-for-facilities-management): Hard and soft services, sector pages.
-- [SEO for maid services](https://www.rank-day.com/seo-for-maid-services): Regular cleaning, deep clean, specialist cleaning.
-- [All industries](https://www.rank-day.com/industries): Full list of industries served.
-
-## Optional
-
-- [AI info page](https://www.rank-day.com/ai-info-page): Structured reference page for AI assistants.
-- [Full content](https://www.rank-day.com/llms-full.txt): Full text of every page on the site, concatenated for AI ingestion.
+- [How it works](https://www.rank-day.com/how-it-works)
+- [FAQ](https://www.rank-day.com/faq)
+- [For LLMs](https://www.rank-day.com/ai-info)
+- [Blog](https://www.rank-day.com/blog)

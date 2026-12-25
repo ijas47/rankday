@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { VisibilityReport } from "@/lib/ai-visibility-report";
 import { trackLead } from "@/lib/track";
 
@@ -24,6 +24,18 @@ export function AiVisibilityReportClient() {
   const [domain, setDomain] = useState("");
   const [industry, setIndustry] = useState("");
   const [market, setMarket] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const presetDomain = params.get("domain") || params.get("url");
+    const presetBrand = params.get("brand");
+    const presetIndustry = params.get("industry");
+    const presetMarket = params.get("market");
+    if (presetDomain) setDomain(presetDomain);
+    if (presetBrand) setBrandName(presetBrand);
+    if (presetIndustry) setIndustry(presetIndustry);
+    if (presetMarket) setMarket(presetMarket);
+  }, []);
+
   const [competitors, setCompetitors] = useState<CompetitorRow[]>([
     { name: "", domain: "" },
     { name: "", domain: "" },
@@ -43,7 +55,7 @@ export function AiVisibilityReportClient() {
   const whatsappAudit = useMemo(() => {
     if (!report) return WHATSAPP_BASE;
     const text = encodeURIComponent(
-      `Hi rankday — I want the full ${FULL_PROMPT_COUNT}-prompt AI Visibility Audit (${AUDIT_PRICE_RANGE}) for ${report.brandName} (${report.domain}). Readiness score: ${report.readiness.score ?? "n/a"}.`,
+      `Hi rankday. I want the full ${FULL_PROMPT_COUNT}-prompt AI Visibility Audit (${AUDIT_PRICE_RANGE}) for ${report.brandName} (${report.domain}). Readiness score: ${report.readiness.score ?? "n/a"}.`,
     );
     return `${WHATSAPP_BASE}?text=${text}`;
   }, [report]);
@@ -51,7 +63,7 @@ export function AiVisibilityReportClient() {
   const whatsapp90 = useMemo(() => {
     if (!report) return WHATSAPP_BASE;
     const text = encodeURIComponent(
-      `Hi rankday — I want you to implement AI visibility for ${report.brandName} (${report.domain}) in the 90-day program.`,
+      `Hi rankday. I want you to implement AI visibility for ${report.brandName} (${report.domain}) in the 90-day program.`,
     );
     return `${WHATSAPP_BASE}?text=${text}`;
   }, [report]);
@@ -208,22 +220,22 @@ export function AiVisibilityReportClient() {
             }}
           >
             <Field label="Brand name" required>
-              <input value={brandName} onChange={(e) => setBrandName(e.target.value)} placeholder="Acme Dental" required style={inputStyle} />
+              <input value={brandName} onChange={(e) => setBrandName(e.target.value)} placeholder="Northline Abrasives" required style={inputStyle} />
             </Field>
             <Field label="Website" required>
-              <input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="acmedental.com" required style={inputStyle} />
+              <input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="northline.example" required style={inputStyle} />
             </Field>
             <Field label="Industry / category" required>
               <input
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                placeholder="dentist, CRM software, plumber…"
+                placeholder="precision cut-off wheels"
                 required
                 style={inputStyle}
               />
             </Field>
             <Field label="Market / city">
-              <input value={market} onChange={(e) => setMarket(e.target.value)} placeholder="Dubai, London, US…" style={inputStyle} />
+              <input value={market} onChange={(e) => setMarket(e.target.value)} placeholder="United States, UK, EU, GCC" style={inputStyle} />
             </Field>
           </div>
 
@@ -263,7 +275,7 @@ export function AiVisibilityReportClient() {
             <input
               value={customPrompt}
               onChange={(e) => setCustomPrompt(e.target.value)}
-              placeholder="e.g. Best emergency plumber in Dubai Marina with same-day service"
+              placeholder="ISO 9001 precision cut-off wheel manufacturer for bulk supply"
               style={inputStyle}
             />
           </Field>
@@ -365,7 +377,7 @@ export function AiVisibilityReportClient() {
               {[
                 ["Buyer prompts", String(report.prompts.length)],
                 ["Preview free", String(FREE_PROMPT_COUNT)],
-                ["Readiness", report.readiness.score != null ? `${report.readiness.score}/100` : "—"],
+                ["Readiness", report.readiness.score != null ? `${report.readiness.score}/100` : "n/a"],
                 ["Live AI checks", `Paid ${AUDIT_PRICE_RANGE}`],
               ].map(([label, value]) => (
                 <div key={label} className="card" style={{ padding: "14px 16px" }}>
@@ -392,7 +404,7 @@ export function AiVisibilityReportClient() {
                   Site readiness gaps (free HTTP check)
                 </h2>
                 <p className="body" style={{ marginTop: 8 }}>
-                  Same cost class as our AEO Score — we fetch your pages/robots. No model spend.
+                  Same cost class as the Supplier AI Readiness Score. We fetch your pages and robots.txt. No model spend.
                 </p>
                 {report.readiness.checks.slice(0, unlocked ? 8 : 3).map((check) => (
                   <div key={check.label} className="card" style={{ padding: 18, marginTop: 10 }}>
@@ -428,7 +440,7 @@ export function AiVisibilityReportClient() {
               </h2>
               <p className="body" style={{ marginTop: 8 }}>
                 These are the questions AI buyers ask. Free shows {FREE_PROMPT_COUNT}; unlock the rest with email.
-                Copy any prompt into ChatGPT yourself if you want a manual spot-check — we do not run paid APIs on free traffic.
+                Copy any prompt into ChatGPT yourself for a manual spot-check. Free traffic does not call paid APIs.
               </p>
 
               {previewPrompts.map((prompt, index) => (
@@ -542,8 +554,8 @@ export function AiVisibilityReportClient() {
                 Free shows the map. <span className="serif">Paid proves the mentions.</span>
               </h2>
               <p style={{ color: "rgba(255,255,255,0.82)", maxWidth: 560, margin: "8px 0 0" }}>
-                We do not burn model budget on free traffic. When you are ready for live engine results — or full
-                implementation — we run that on purpose.
+                Free traffic stays on the prompt map and the HTTP readiness check. Live engine results and full
+                implementation run on the paid audit and the 90-day sprint.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
                 <a href={whatsappAudit} target="_blank" rel="noopener noreferrer" className="btn btn-light">

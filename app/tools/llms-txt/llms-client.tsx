@@ -8,9 +8,27 @@ type Result = {
   domain: string;
   siteName: string;
   pageCount: number;
-  source: "sitemap" | "crawl";
+  source: "sitemap" | "crawl" | "example";
   llmsTxt: string;
 };
+
+const INDUSTRIAL_EXAMPLE = `# Northline Abrasives (example template)
+
+> Example template for an industrial manufacturer. Replace the company, products, certifications, and URLs with your own.
+
+Northline Abrasives manufactures precision cut-off wheels and abrasive discs for metal fabrication. ISO 9001. Bulk supply to US, UK, EU, and GCC distributors and OEM plants.
+
+## Products and specs
+
+- [Precision cut-off wheels](https://northline.example/cut-off-wheels): Type 1 and Type 41. Diameter, thickness, bore, grain, bond, and max RPM in HTML tables. MOQ and lead time on the page.
+- [Technical comparison](https://northline.example/compare): Grain and bond comparison for stainless, carbon steel, and foundry cutting.
+- [Certifications](https://northline.example/certifications): ISO 9001 scope, and any EN or ANSI marks you actually hold.
+
+## Commercial
+
+- [Request a quote](https://northline.example/request-quote): Quantity, standard, ship-to region, and drawing upload.
+- [Capabilities](https://northline.example/capabilities): Materials, size range, private label, and export markets.
+`;
 
 export function LlmsClient() {
   const [url, setUrl] = useState("");
@@ -112,6 +130,23 @@ export function LlmsClient() {
           />
           <button type="submit" className="btn btn-primary" disabled={loading} style={{ flexShrink: 0 }}>
             {loading ? "Generating…" : "Generate llms.txt"}
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              setError("");
+              setResult({
+                url: "https://northline.example",
+                domain: "northline.example",
+                siteName: "Northline Abrasives",
+                pageCount: 5,
+                source: "example",
+                llmsTxt: INDUSTRIAL_EXAMPLE,
+              });
+            }}
+          >
+            Load industrial manufacturer example
           </button>
         </form>
 
